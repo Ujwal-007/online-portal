@@ -1,0 +1,213 @@
+/* ---------- Body & Container ---------- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff0000, #985f2a);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    width: 90%;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.95);
+    padding: 40px 35px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    animation: fadeIn 1s ease-in-out;
+    position: relative;
+}
+
+/* ---------- Headers ---------- */
+h1.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #ff4500;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #333;
+    text-align: left;
+}
+
+.animated-header img {
+    height: 45px;
+    margin: 0 10px;
+    animation: bounce 2s infinite alternate;
+}
+
+.flag-icon, .gov-icon {
+    display: inline-block;
+    height: 35px;
+    margin-right: 10px;
+    vertical-align: middle;
+    animation: shake 2s infinite alternate;
+}
+
+/* ---------- Forms & Inputs ---------- */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+input, select, textarea, button {
+    padding: 14px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #999;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #ff8800;
+    box-shadow: 0 0 8px #ff4500;
+}
+
+textarea {
+    resize: none;
+    height: 100px;
+}
+
+/* ---------- Buttons ---------- */
+button {
+    background: #ff4500;
+    border: none;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 8px #000;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 20px #ff8800;
+}
+
+/* ---------- Lists & Cards ---------- */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 18px;
+    background: #f3f3f3;
+}
+
+.ministry-icon {
+    height: 40px;
+    margin-right: 15px;
+}
+
+/* ---------- Complaint Status Colors ---------- */
+.status-Pending { background: #fff3cd; }
+.status-In\ Progress { background: #cce5ff; }
+.status-Resolved { background: #d4edda; }
+.status-flash { animation: flashStatus 0.5s ease; }
+
+/* ---------- Stats Cards ---------- */
+.stats {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.card {
+    flex: 1;
+    background: #f3f3f3;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* ---------- Notifications ---------- */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ff8800;
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    animation: slideDown 0.5s ease, fadeOut 3s 2s forwards;
+}
+
+/* ---------- Switch link (login/register) ---------- */
+.switch-link {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.switch-link a {
+    color: #ff4500;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.switch-link a:hover {
+    color: #ffc107;
+    text-shadow: 0 0 10px #ff8800;
+}
+
+/* ---------- Confetti ---------- */
+.confetti-container { 
+    position: absolute; 
+    width: 100%; 
+    height: 0; 
+    top:0; left:0; 
+    pointer-events:none; 
+}
+.confetti {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: red;
+    opacity: 0.8;
+    animation: fall 5s linear infinite;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(400px) rotate(360deg); }
+}
+
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes slideDown { from {transform: translateY(-20px); opacity:0;} to {transform: translateY(0); opacity:1;} }
+@keyframes flashStatus { 0% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes bounce { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+@keyframes shake { 0% { transform: rotate(0deg); } 25% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-5deg); } 100% { transform: rotate(0deg); } }
+@keyframes pop { 0% { transform: scale(0.9); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
+
+.animated-card { animation: pop 0.6s ease; }
